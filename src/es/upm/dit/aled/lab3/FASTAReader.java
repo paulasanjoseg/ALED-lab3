@@ -199,5 +199,5 @@ public class FASTAReader {
 			System.out.println("No he encontrado : " + args[1] + " en ningun sitio");
 		System.out.println("Tiempo total: " + (System.nanoTime() - t1));
 	}
-	//Terminar esta semana las prácticas 
-}
+	//Terminar de implementar los métodos
+	}
