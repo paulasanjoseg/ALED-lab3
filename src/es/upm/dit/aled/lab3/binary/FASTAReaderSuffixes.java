@@ -102,4 +102,6 @@ public class FASTAReaderSuffixes extends FASTAReader {
 			System.out.println("No he encontrado " + args[1] + " en ningún sitio.");
 		System.out.println("Tiempo total: " + (System.nanoTime() - t1));
 	}
+	
+	//He estado con las prácticas 6 y 7 pero no puedo hacer comitts en esas. He terminado la 6 
 }
