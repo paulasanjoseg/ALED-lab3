@@ -5,6 +5,7 @@ import java.io.DataInputStream;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -135,8 +136,15 @@ public class FASTAReader {
 	 * pattern when one has been found to be different.
 	 */
 	private boolean compareImproved(byte[] pattern, int position) throws FASTAException {
-		// TODO
-		return false;
+		if (position + pattern.length > validBytes) {
+			throw new FASTAException("Pattern goes beyond the end of the FASTA file.");
+		}
+		for (int i = 0; i < pattern.length; i++) {
+			if (pattern[i] != content[position + i]) {
+				return false;
+			}
+		}
+		return true;
 	}
 
 	/*
@@ -148,8 +156,14 @@ public class FASTAReader {
 	 * ones present in the indicated position.
 	 */
 	private int compareNumErrors(byte[] pattern, int position) throws FASTAException {
-		// TODO
-		return -1;
+		if (position + pattern.length > validBytes)
+			throw new FASTAException("Pattern goes beyond the end of the FASTA file.");
+		int numErrors = 0;
+		for (int i = 0; i < pattern.length; i++)
+			if (pattern[i] != content[position + i]) {
+				numErrors++;
+			}
+		return numErrors;
 	}
 
 	/**
@@ -162,8 +176,17 @@ public class FASTAReader {
 	 *         pattern in the data.
 	 */
 	public List<Integer> search(byte[] pattern) {
-		// TODO
-		return null;
+		List<Integer> hits = new ArrayList<Integer>();
+		for (int i = 0; i < validBytes; i++) {
+			try {
+				if (compare(pattern, i))
+					hits.add(i);
+			} catch (FASTAException e) {
+				// We have reached the end of the file
+				break;
+			}
+		}
+		return hits;
 	}
 
 	/**
@@ -179,8 +202,16 @@ public class FASTAReader {
 	 *         pattern (with up to 1 errors) in the data.
 	 */
 	public List<Integer> searchSNV(byte[] pattern) {
-		// TODO
-		return null;
+		List<Integer> hits = new ArrayList<Integer>();
+		for (int i = 0; i < validBytes; i++) {
+			try {
+				if (compare(pattern, i))
+					hits.add(i);
+			} catch (FASTAException e) {
+				break;
+			}
+		}
+		return hits;
 	}
 
 	public static void main(String[] args) {
@@ -199,6 +230,5 @@ public class FASTAReader {
 			System.out.println("No he encontrado : " + args[1] + " en ningun sitio");
 		System.out.println("Tiempo total: " + (System.nanoTime() - t1));
 	}
-	//Terminar de implementar los métodos después del último parcial
 	
 	}
